@@ -1,0 +1,19 @@
+project_id = "cortland-ski"
+
+# Called by the database's scheduler. It checks nothing about the caller because
+# it takes no input, returns nothing, and limits how often it runs.
+[functions.alerts]
+verify_jwt = false
+
+[auth]
+minimum_password_length = 8
+
+# Off because Supabase's built-in email only reaches your own team, so nobody
+# else could ever confirm. Turn it on once you've connected an email provider.
+[auth.email]
+enable_confirmations = false
+
+# The app asks for this code, so the email has to show it rather than a link.
+[auth.email.template.recovery]
+subject = "Your Cortland Ski code"
+content_path = "./supabase/templates/recovery.html"
